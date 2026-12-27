@@ -1,0 +1,35 @@
+# Dados locais da igreja — nunca versionar
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Segredos e ambiente
+.env
+.env.*
+!.env.example
+frontend/.env.*
+!frontend/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+
+# Sistema e editores
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Fundos estáticos: no GitHub ficam em base64 (.webp.b64)
+frontend/src/assets/*.webp
+dist-release/

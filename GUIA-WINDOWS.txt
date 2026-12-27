@@ -1,0 +1,267 @@
+PLATAFORMA MULTIMÍDIA PARA IGREJA — GUIA DE INSTALAÇÃO NO WINDOWS
+Versão da plataforma: v0.11.0
+================================================================
+
+Este guia instala a plataforma no notebook da igreja com Windows 10.
+Depois da instalação, o operador usa apenas os atalhos da Área de
+Trabalho: Iniciar DataShow, Parar DataShow, DataShow Operador e
+DataShow Datashow. Não precisa abrir PowerShell no uso diário.
+
+
+1. REQUISITOS DO NOTEBOOK
+----------------------------------------------------------------
+- Windows 10 de 64 bits, versão 22H2 (build 19045) ou mais nova.
+- 8 GB de memória RAM ou mais.
+- Processador de 64 bits com virtualização ativada na BIOS/UEFI.
+- Internet na primeira instalação (para baixar o Docker e construir
+  a plataforma) e quando baixar Bíblias/letras ou usar o Spotify.
+- Chrome ou Edge atualizados. Eles são importantes para o player
+  DataShow do Spotify tocar dentro do navegador.
+- Projetor ou TV como segunda tela, quando for projetar.
+
+Como conferir antes de instalar:
+- Versão do Windows: aperte Windows + R, digite winver e Enter.
+  Confira "Versão 22H2" e compilação 19045 ou maior.
+- Memória RAM: Configurações > Sistema > Sobre. Confira 8 GB ou mais
+  em "RAM instalada".
+- Virtualização: aperte Ctrl + Shift + Esc, abra Desempenho > CPU e
+  procure "Virtualização: Habilitada". Se estiver desabilitada, é
+  preciso ativar na BIOS/UEFI do notebook (o caminho varia por marca;
+  procure por Virtualization, VT-x ou SVM).
+
+
+2. LEVAR NO PENDRIVE E EXTRAIR
+----------------------------------------------------------------
+1. Copie para o pendrive estes dois arquivos:
+   - plataforma-multimidia-igreja-windows.zip
+   - GUIA-WINDOWS.txt (este guia)
+2. No notebook da igreja, copie o ZIP para o computador.
+3. Clique com o botão direito no ZIP > Extrair tudo.
+4. Extraia para um caminho curto e sem acentos, de preferência:
+
+   C:\plataforma-multimidia-igreja
+
+   Evite deixar a pasta dentro do pendrive, da Área de Trabalho
+   sincronizada ou de pastas com nomes muito longos.
+5. Abra a pasta extraída. Dentro dela devem estar, entre outros:
+   1-INSTALAR.bat, 2-INICIAR.bat, 3-PARAR.bat, 4-ATUALIZAR.bat,
+   ABRIR-DATASHOW.bat, GUIA-WINDOWS.txt e docker-compose.yml.
+
+Avisos do Windows:
+- SmartScreen: ao rodar um .bat baixado/copiado, o Windows pode
+  mostrar "O Windows protegeu o computador". Se você reconhece a
+  origem do arquivo (este kit), clique em "Mais informações" e depois
+  em "Executar assim mesmo".
+- Firewall: se o Windows perguntar se permite o Docker/compartilhar
+  em rede, permita em rede privada. A plataforma é local; o endereço
+  usado é 127.0.0.1, ou seja, o próprio notebook.
+
+
+3. INSTALAÇÃO (SÓ NA PRIMEIRA VEZ)
+----------------------------------------------------------------
+1. Dê dois cliques em 1-INSTALAR.bat.
+2. Ele confere Windows, build, RAM e virtualização e mostra avisos
+   se algo estiver abaixo do requisito.
+3. Se o Docker Desktop ainda não estiver instalado, o instalador abre
+   a página oficial de download do Docker Desktop e explica o que
+   fazer:
+   a. Baixe e instale o Docker Desktop para Windows.
+   b. Mantenha a opção WSL 2 durante a instalação.
+   c. Reinicie o notebook se o instalador pedir.
+   d. Abra o Docker Desktop e espere ele ficar pronto/running.
+   e. Rode 1-INSTALAR.bat novamente.
+4. Com o Docker pronto, o instalador constrói e inicia a plataforma.
+   Na primeira vez pode demorar alguns minutos e precisa de internet,
+   porque baixa as imagens base. Não feche a janela durante esse passo.
+5. Quando a plataforma responder, ele cria os atalhos na Área de
+   Trabalho e abre o operador no navegador padrão.
+
+Endereços:
+- Operador: http://127.0.0.1:8080
+- Datashow: http://127.0.0.1:8080/projecao
+
+Use 127.0.0.1 (não troque por localhost), porque o retorno do login
+do Spotify foi cadastrado com esse endereço.
+Se o operador abrir em um navegador que não é Chrome/Edge, copie o
+endereço e abra no Chrome ou Edge, principalmente para usar o player
+DataShow do Spotify.
+
+
+4. USO DIÁRIO PELOS ATALHOS
+----------------------------------------------------------------
+Na Área de Trabalho ficam quatro atalhos:
+
+- Iniciar DataShow: abre o Docker se preciso, inicia a plataforma,
+  aguarda responder e abre o operador.
+- Parar DataShow: para a plataforma preservando todos os dados.
+- DataShow Operador: abre http://127.0.0.1:8080 no navegador.
+- DataShow Datashow: abre http://127.0.0.1:8080/projecao no navegador.
+
+Rotina sugerida antes do culto:
+1. Ligue o notebook na tomada e conecte o projetor/TV.
+2. Aperte Windows + P e escolha "Estender" (não "Duplicar"), para o
+   operador ficar na tela do notebook e a projeção na segunda tela.
+3. Clique em Iniciar DataShow e aguarde o operador abrir.
+4. Clique em DataShow Datashow, arraste essa janela para a segunda
+   tela e aperte F11 para tela cheia. F11 ou Esc sai da tela cheia.
+5. Opere pelo DataShow Operador na tela do notebook.
+6. Ao terminar, feche as janelas e clique em Parar DataShow.
+
+Se mover a pasta da plataforma de lugar, os atalhos Iniciar/Parar
+apontam para o caminho antigo. Nesse caso, rode 1-INSTALAR.bat de novo
+na nova pasta para recriar os atalhos.
+
+
+5. TRAZER OS DADOS DO MAC (OPCIONAL)
+----------------------------------------------------------------
+Uma instalação nova nasce vazia. Se a plataforma já foi preparada em
+outro computador (por exemplo, no Mac), dá para trazer playlist de
+louvores, slides, fila, Bíblias baixadas, fundos enviados e
+configurações copiando a pasta data:
+
+1. No computador de origem, pare a plataforma.
+2. Copie a pasta data inteira para o pendrive.
+3. No notebook da igreja, antes da primeira subida (ou com a
+   plataforma parada), coloque essa pasta data dentro de
+   C:\plataforma-multimidia-igreja, ao lado do docker-compose.yml.
+4. Rode 1-INSTALAR.bat ou Iniciar DataShow.
+
+ATENÇÃO — credenciais: a pasta data também guarda a conexão do
+Spotify (Client ID e tokens) e a chave da API.Bible, se já tiverem
+sido configuradas. Num notebook compartilhado da igreja, outras
+pessoas com acesso ao computador podem usar essa conexão. Se isso
+não for desejado, comece com a instalação limpa e conecte as contas
+da igreja direto no notebook; ou copie a data e depois desconecte o
+Spotify e remova a chave da API.Bible dentro da plataforma.
+
+
+6. BACKUP DA PASTA data
+----------------------------------------------------------------
+Tudo que a igreja cadastra fica na pasta data, dentro da pasta da
+plataforma: banco de dados, slides, playlist, letras, Bíblias
+baixadas, imagens/fundos enviados, configurações e conexões.
+
+Para fazer backup:
+1. Clique em Parar DataShow.
+2. Copie a pasta data inteira para um pendrive ou HD externo.
+   Guarde com a data no nome, por exemplo: data-backup-2026-12-27.
+3. Clique em Iniciar DataShow para voltar a usar.
+
+Para restaurar: pare a plataforma, substitua a pasta data pela cópia
+do backup e inicie de novo.
+
+
+7. ATUALIZAR SEM PERDER OS DADOS
+----------------------------------------------------------------
+1. Faça backup da pasta data (seção 6).
+2. Clique em Parar DataShow.
+3. Extraia o ZIP da versão nova por cima da pasta atual
+   C:\plataforma-multimidia-igreja, substituindo os arquivos do
+   programa. NÃO apague nem substitua a pasta data.
+4. Dê dois cliques em 4-ATUALIZAR.bat. Ele reconstrói a plataforma
+   com os arquivos novos preservando a pasta data.
+5. Se o navegador mostrar a versão antiga, aperte Ctrl + F5.
+
+Nunca apague a pasta data numa atualização: é nela que estão
+playlist, slides, Bíblias baixadas e configurações.
+
+
+8. PROBLEMAS COMUNS
+----------------------------------------------------------------
+O Docker está parado ou não abre
+- Abra o Docker Desktop pelo menu Iniciar e espere ele ficar pronto.
+- Depois clique em Iniciar DataShow de novo.
+- Se o Docker mostrar erro de WSL, veja o item abaixo.
+
+Erro de WSL 2 ou virtualização
+- Confira se a virtualização está habilitada (seção 1). Se não
+  estiver, ative na BIOS/UEFI.
+- Atualize o Windows 10 para a versão 22H2 e reinicie.
+- Abra o PowerShell como administrador e rode: wsl --update
+  Depois reinicie e abra o Docker Desktop novamente.
+- Notebook muito antigo, com 4 GB de RAM ou sem virtualização, pode
+  não rodar o Docker de forma utilizável. Nesse caso, fale com quem
+  mantém a plataforma antes de insistir na instalação.
+
+A primeira subida está demorando
+- É normal demorar alguns minutos na primeira vez: o Docker baixa
+  imagens e constrói a plataforma. Mantenha internet e tomada.
+- Não feche a janela do 1-INSTALAR.bat durante a construção.
+- Nas próximas vezes, Iniciar DataShow é bem mais rápido.
+
+Porta 8080 ocupada
+- Se outro programa já usa a porta 8080, a plataforma não sobe e o
+  instalador avisa erro ao iniciar.
+- Feche o programa que usa a porta ou peça ajuda a quem mantém a
+  plataforma para trocar a porta. Atenção: trocar a porta muda os
+  endereços dos atalhos e o retorno do login do Spotify, então não
+  faça isso por conta própria no dia do culto.
+
+A página não abre / "não foi possível acessar esse site"
+- Confira se você clicou em Iniciar DataShow e aguardou a mensagem
+  de que a plataforma está no ar.
+- Abra exatamente http://127.0.0.1:8080 no Chrome ou Edge.
+- Rode Parar DataShow e depois Iniciar DataShow.
+- Reinicie o Docker Desktop e tente de novo.
+
+O datashow mostra a mesma tela do operador
+- Aperte Windows + P e escolha "Estender", não "Duplicar".
+- Arraste a janela do DataShow Datashow para a segunda tela e
+  aperte F11.
+
+O player do Spotify não toca neste navegador
+- Use Chrome ou Edge atualizados; o player oficial do Spotify exige
+  navegador com DRM/Widevine e conta Premium.
+- Confira se o operador foi aberto por http://127.0.0.1:8080.
+
+
+9. DESINSTALAR SEM APAGAR OS DADOS POR ACIDENTE
+----------------------------------------------------------------
+1. Clique em Parar DataShow.
+2. Se quiser guardar playlist, slides e Bíblias baixadas, copie a
+   pasta data para um pendrive antes de qualquer exclusão.
+3. Apague os quatro atalhos da Área de Trabalho, se quiser.
+4. Apague a pasta C:\plataforma-multimidia-igreja somente depois de
+   confirmar o backup da data. Apagar essa pasta apaga também a
+   pasta data que está dentro dela.
+5. O Docker Desktop pode continuar instalado para outros usos; se
+   for remover, desinstale pelo Windows em Configurações > Aplicativos.
+
+Nunca use comandos de limpeza do Docker para "resolver" problema sem
+entender o efeito: eles podem apagar imagens e volumes. Para parar a
+plataforma, o caminho seguro é sempre o atalho Parar DataShow.
+
+
+10. RESUMO RÁPIDO PARA O OPERADOR
+----------------------------------------------------------------
+- Ligar: Iniciar DataShow.
+- Projetar: DataShow Datashow na segunda tela + F11.
+- Operar: DataShow Operador na tela do notebook.
+- Desligar: Parar DataShow.
+- Dados e backup: pasta data. Nunca apague sem backup.
+
+
+LOUVOR: PLAYER x PLAYLISTS (v0.10.1)
+- A aba Louvor tem duas sub-abas: Player (operacao do culto: transporte,
+  seletor da playlist salva, sequencia e dispositivo) e Playlists
+  (preparacao: montar playlists, Spotify, letras e sincronia).
+  Trocar de sub-aba ou de playlist nao para a musica nem troca o datashow.
+
+PLAYLISTS SALVAS E BACKUP (v0.10.0)
+- Na sub-aba Playlists, o card Playlist de louvores tem o seletor da playlist
+  ativa e botões para criar (com o nome que a igreja escolher), renomear,
+  duplicar e excluir playlists. Trocar de playlist não para a música nem
+  troca o datashow.
+- Em Configurações, "Baixar backup agora" gera um ZIP com tudo da pasta
+  data. Ele contém a conexão do Spotify e a chave da API.Bible: guarde
+  como credencial, fora do notebook da igreja.
+- Para restaurar, escolha o arquivo na mesma seção e confirme; um backup
+  automático do estado atual é gravado antes, em data\backups.
+
+ATUALIZACAO AUTOMATICA (v0.11.0)
+A plataforma verifica sozinha se ha versao nova no GitHub (ao abrir e a
+cada 6 horas) e avisa no operador. Para atualizar: Configuracoes ->
+Atualizacoes da plataforma -> Atualizar agora. Ela faz backup automatico,
+preserva todos os dados e reinicia sozinha; se algo nao subir, volta para
+a versao anterior. Nunca instala sem o clique do operador.
+Instalacao e kits: https://github.com/fabiojuniorti/plataforma-multimidia-igreja/releases

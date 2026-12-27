@@ -1,0 +1,42 @@
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      PMI_ENVIRONMENT: ${PMI_ENVIRONMENT:-production}
+      PMI_DATABASE_URL: sqlite:////app/data/plataforma.db
+      PMI_DATA_DIR: /app/data
+      PMI_CORS_ORIGINS: ${PMI_CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
+      PMI_LRCLIB_BASE_URL: ${PMI_LRCLIB_BASE_URL:-https://lrclib.net/api}
+    volumes:
+      - ./data:/app/data
+    expose:
+      - "8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "${PMI_PORT:-8080}:80"
+    volumes:
+      # Só leitura: o frontend serve o overlay de atualização quando existe.
+      - ./data:/app/data:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 5s
