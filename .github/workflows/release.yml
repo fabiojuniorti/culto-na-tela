@@ -1,0 +1,72 @@
+name: Release
+
+# Publica a release da versão declarada em backend/pyproject.toml quando
+# ela ainda não existe: kits Mac/Windows, pacote de atualização do botão
+# "Atualizar agora" e SHA256SUMS.txt. Para lançar uma versão nova, basta
+# subir a versão nos arquivos e fazer push na main.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descobrir a versão
+        id: version
+        run: |
+          VERSION=$(grep -m1 '^version = ' backend/pyproject.toml | cut -d'"' -f2)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/setup-node@v4
+        if: steps.version.outputs.exists == 'false'
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Compilar o frontend
+        if: steps.version.outputs.exists == 'false'
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Montar kits e pacote de atualização
+        if: steps.version.outputs.exists == 'false'
+        run: python3 scripts/build-release.py
+      - name: Criar a release
+        if: steps.version.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          cat > /tmp/notas.md <<EOF
+          ## Plataforma Multimídia para Igreja v$VERSION
+
+          **Instalar:** baixe o kit do seu sistema (Mac ou Windows),
+          descompacte e siga o README (Mac) ou o GUIA-WINDOWS.txt (Windows).
+
+          **Atualizar:** quem já usa a plataforma pode atualizar pelo botão
+          em **Configurações → Atualizações da plataforma** — a plataforma
+          verifica sozinha, faz backup automático e preserva todos os dados.
+          Também dá para baixar o kit novo e atualizar preservando a pasta
+          \`data/\`.
+
+          O arquivo \`SHA256SUMS.txt\` traz a soma de verificação de cada ZIP.
+          EOF
+          gh release create "v$VERSION" \
+            dist-release/plataforma-multimidia-igreja-mac.zip \
+            dist-release/plataforma-multimidia-igreja-windows.zip \
+            "dist-release/plataforma-atualizacao-v$VERSION.zip" \
+            dist-release/SHA256SUMS.txt \
+            --title "v$VERSION" --notes-file /tmp/notas.md
