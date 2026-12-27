@@ -51,22 +51,23 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           cat > /tmp/notas.md <<EOF
-          ## Plataforma Multimídia para Igreja v$VERSION
+          ## CultoNaTela v$VERSION
 
           **Instalar:** baixe o kit do seu sistema (Mac ou Windows),
           descompacte e siga o README (Mac) ou o GUIA-WINDOWS.txt (Windows).
 
-          **Atualizar:** quem já usa a plataforma pode atualizar pelo botão
-          em **Configurações → Atualizações da plataforma** — a plataforma
+          **Atualizar:** quem já usa o CultoNaTela pode atualizar pelo botão
+          em **Configurações → Atualizações do CultoNaTela** — a plataforma
           verifica sozinha, faz backup automático e preserva todos os dados.
           Também dá para baixar o kit novo e atualizar preservando a pasta
-          \`data/\`.
+          `data/`.
 
-          O arquivo \`SHA256SUMS.txt\` traz a soma de verificação de cada ZIP.
+          O arquivo `SHA256SUMS.txt` traz a soma de verificação de cada ZIP.
           EOF
           gh release create "v$VERSION" \
-            dist-release/plataforma-multimidia-igreja-mac.zip \
-            dist-release/plataforma-multimidia-igreja-windows.zip \
+            dist-release/culto-na-tela-mac.zip \
+            dist-release/culto-na-tela-windows.zip \
+            "dist-release/culto-na-tela-atualizacao-v$VERSION.zip" \
             "dist-release/plataforma-atualizacao-v$VERSION.zip" \
             dist-release/SHA256SUMS.txt \
             --title "v$VERSION" --notes-file /tmp/notas.md
