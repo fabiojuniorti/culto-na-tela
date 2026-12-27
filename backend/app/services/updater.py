@@ -32,7 +32,7 @@ import httpx
 from app.core.config import get_settings
 
 # Repositório oficial — fixo de propósito (não é configurável).
-OFFICIAL_REPO = "fabiojuniorti/plataforma-multimidia-igreja"
+OFFICIAL_REPO = "fabiojuniorti/culto-na-tela"
 GITHUB_API = "https://api.github.com"
 MAX_PACKAGE_BYTES = 60 * 1024 * 1024
 MAX_UNCOMPRESSED_BYTES = 250 * 1024 * 1024
@@ -108,7 +108,8 @@ def _pick_assets(release: dict[str, Any]) -> tuple[dict[str, Any] | None, dict[s
     sums = None
     for asset in release.get("assets") or []:
         name = str(asset.get("name") or "")
-        if name.startswith("plataforma-atualizacao-") and name.endswith(".zip"):
+        prefixes = ("culto-na-tela-atualizacao-", "plataforma-atualizacao-")
+        if name.startswith(prefixes) and name.endswith(".zip"):
             package = asset
         elif name == "SHA256SUMS.txt":
             sums = asset
@@ -128,7 +129,7 @@ def check_for_update(
             f"{GITHUB_API}/repos/{OFFICIAL_REPO}/releases/latest",
             headers={
                 "Accept": "application/vnd.github+json",
-                "User-Agent": "plataforma-multimidia-igreja",
+                "User-Agent": "culto-na-tela",
             },
         )
         if response.status_code == 404:

@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
-title DataShow - Atualizar
+title CultoNaTela - Atualizar
 set "URL_OPERADOR=http://127.0.0.1:8080"
 
 echo ============================================================
@@ -71,7 +71,7 @@ goto :aguardar_http_loop
 
 :sem_compose
 echo ERRO: docker-compose.yml nao encontrado nesta pasta.
-echo Rode este arquivo de dentro da pasta plataforma-multimidia-igreja.
+echo Rode este arquivo de dentro da pasta culto-na-tela.
 pause
 exit /b 1
 

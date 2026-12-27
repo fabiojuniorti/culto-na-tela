@@ -8,7 +8,7 @@ licenças de execução pública, letras e traduções.
 
 - A API oficial permite, conforme escopos e termos, ler biblioteca/playlists e
   controlar reprodução de contas elegíveis. O Web Playback SDK oficial cria um
-  dispositivo de reprodução no navegador do operador (aqui, “DataShow”),
+  dispositivo de reprodução no navegador do operador (aqui, “CultoNaTela”),
   exigindo conta Premium e os escopos `streaming`, `user-read-email` e
   `user-read-private`; para isso o access token de curta duração é entregue
   ao navegador local do operador, e o refresh token permanece no servidor

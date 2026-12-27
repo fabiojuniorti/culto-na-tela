@@ -172,7 +172,7 @@ def test_backup_round_trip_and_invalid_zip() -> None:
         )
         assert inspected.status_code == 200
         manifest = inspected.json()["manifest"]
-        assert manifest["app_version"] == "0.11.0"
+        assert manifest["app_version"] == "0.11.1"
         assert "Spotify" in manifest["warning"]
 
         # Muda o estado depois do backup e restaura: volta ao marcador.

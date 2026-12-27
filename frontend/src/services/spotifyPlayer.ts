@@ -3,7 +3,7 @@ import type { SpotifyTrack } from "./api";
 /**
  * Player oficial do Spotify no navegador (Web Playback SDK).
  *
- * Cria o dispositivo "DataShow" na aba do operador, para tocar sem depender
+ * Cria o dispositivo "CultoNaTela" na aba do operador, para tocar sem depender
  * do aplicativo do Spotify aberto em outro aparelho. Exige conta Premium e
  * navegador com DRM (Widevine), como Chrome/Edge. O SDK pede o access token
  * via getOAuthToken; quem entrega é o backend local (ver README). A API

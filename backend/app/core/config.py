@@ -9,8 +9,8 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="PMI_", env_file=".env", extra="ignore")
 
-    app_name: str = "Plataforma Multimídia para Igreja"
-    app_version: str = "0.11.0"
+    app_name: str = "CultoNaTela"
+    app_version: str = "0.11.1"
     environment: str = "development"
     database_url: str = "sqlite:///./data/plataforma.db"
     data_dir: str = "./data"

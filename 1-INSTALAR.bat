@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
-title DataShow - Instalar
+title CultoNaTela - Instalar
 set "URL_OPERADOR=http://127.0.0.1:8080"
 set "URL_DATASHOW=http://127.0.0.1:8080/projecao"
 
@@ -39,7 +39,7 @@ if errorlevel 1 goto :http_nao_respondeu
 
 echo.
 echo Criando atalhos na Area de Trabalho...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$p='%~dp0'; $d=[Environment]::GetFolderPath('Desktop'); $w=New-Object -ComObject WScript.Shell; foreach ($i in @(@('Iniciar DataShow.lnk','2-INICIAR.bat'),@('Parar DataShow.lnk','3-PARAR.bat'))) { $s=$w.CreateShortcut((Join-Path $d $i[0])); $s.TargetPath=(Join-Path $p $i[1]); $s.WorkingDirectory=$p; $s.Save() }; Set-Content -Path (Join-Path $d 'DataShow Operador.url') -Value @('[InternetShortcut]','URL=http://127.0.0.1:8080') -Encoding ASCII; Set-Content -Path (Join-Path $d 'DataShow Datashow.url') -Value @('[InternetShortcut]','URL=http://127.0.0.1:8080/projecao') -Encoding ASCII; Write-Host 'Atalhos criados: Iniciar DataShow, Parar DataShow, DataShow Operador e DataShow Datashow.'"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$p='%~dp0'; $d=[Environment]::GetFolderPath('Desktop'); $w=New-Object -ComObject WScript.Shell; foreach ($i in @(@('Iniciar CultoNaTela.lnk','2-INICIAR.bat'),@('Parar CultoNaTela.lnk','3-PARAR.bat'))) { $s=$w.CreateShortcut((Join-Path $d $i[0])); $s.TargetPath=(Join-Path $p $i[1]); $s.WorkingDirectory=$p; $s.Save() }; Set-Content -Path (Join-Path $d 'CultoNaTela Operador.url') -Value @('[InternetShortcut]','URL=http://127.0.0.1:8080') -Encoding ASCII; Set-Content -Path (Join-Path $d 'CultoNaTela Datashow.url') -Value @('[InternetShortcut]','URL=http://127.0.0.1:8080/projecao') -Encoding ASCII; Write-Host 'Atalhos criados: Iniciar CultoNaTela, Parar CultoNaTela, CultoNaTela Operador e CultoNaTela Datashow.'"
 if errorlevel 1 echo AVISO: nao foi possivel criar todos os atalhos. Use os arquivos .bat desta pasta.
 
 echo.
@@ -49,7 +49,7 @@ echo  Operador: %URL_OPERADOR%
 echo  Datashow: %URL_DATASHOW%
 echo.
 echo  Use Chrome ou Edge, principalmente para o player
-echo  DataShow do Spotify. Se abrir em outro navegador,
+echo  CultoNaTela do Spotify. Se abrir em outro navegador,
 echo  copie o endereco do operador para o Chrome ou Edge.
 echo ============================================================
 start "" "%URL_OPERADOR%"
@@ -95,7 +95,7 @@ goto :aguardar_http_loop
 :sem_compose
 echo ERRO: docker-compose.yml nao encontrado nesta pasta.
 echo Extraia o ZIP inteiro e rode 1-INSTALAR.bat de dentro da
-echo pasta plataforma-multimidia-igreja.
+echo pasta culto-na-tela.
 pause
 exit /b 1
 

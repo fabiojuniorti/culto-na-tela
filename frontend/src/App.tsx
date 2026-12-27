@@ -619,7 +619,7 @@ function OperatorView() {
     () => setLouvorSections((value) => ({ ...value, letra: true })), [],
   );
 
-  // Player no navegador (Web Playback SDK): dispositivo "DataShow" criado
+  // Player no navegador (Web Playback SDK): dispositivo "CultoNaTela" criado
   // nesta aba, para tocar sem o aplicativo do Spotify aberto no Mac.
   const [datashowPlayer, setDatashowPlayer] = useState<{
     status: "off" | "loading" | "ready" | "error";
@@ -639,13 +639,13 @@ function OperatorView() {
     && Boolean(datashowPlayer.deviceId);
 
   const externalDevices = spotifyPlayer?.devices ?? [];
-  // O DataShow entra no seletor assim que o SDK fica pronto; a API pode
+  // O CultoNaTela entra no seletor assim que o SDK fica pronto; a API pode
   // listá-lo também, então ele é deduplicado pelo device_id.
   const spotifyDevices: SpotifyDevice[] = datashowReady
     ? [
       {
         id: datashowPlayer.deviceId,
-        name: "DataShow (neste navegador)",
+        name: "CultoNaTela (neste navegador)",
         type: "Computer",
         type_label: "Neste navegador",
         is_computer_or_phone: true,
@@ -983,7 +983,7 @@ function OperatorView() {
       if (result === "conectado") {
         setNotice(
           "Spotify conectado. Na aba Louvor, toque em “Ativar player "
-          + "DataShow” para tocar neste navegador.",
+          + "CultoNaTela” para tocar neste navegador.",
         );
       }
       else setNotice(params.get("motivo") || "A conexão com o Spotify não foi concluída.");
@@ -1048,7 +1048,7 @@ function OperatorView() {
           return current;
         }
         if (spotifyDeviceManualRef.current) spotifyDeviceManualRef.current = false;
-        // Player DataShow ativo é o padrão; depois, a preferência da API
+        // Player CultoNaTela ativo é o padrão; depois, a preferência da API
         // (computador antes de caixa de som).
         if (datashowId) return datashowId;
         return state.preferred_device_id || preferredDeviceId(state.devices);
@@ -1067,7 +1067,7 @@ function OperatorView() {
       if (!state) {
         setNotice("Não foi possível procurar dispositivos agora. Confira a conexão e tente de novo.");
       } else if (datashowDeviceIdRef.current) {
-        setNotice("Dispositivos atualizados: o player DataShow está ativo neste navegador.");
+        setNotice("Dispositivos atualizados: o player CultoNaTela está ativo neste navegador.");
       } else if (!state.devices.length) {
         setNotice("Nenhum dispositivo encontrado. Abra o Spotify no Mac, toque algo por alguns segundos e procure de novo.");
       } else if (state.devices.some(isComputerOrPhone)) {
@@ -1105,7 +1105,7 @@ function OperatorView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [datashowPlayer.deviceId]);
 
-  // Ativa o player oficial do Spotify nesta aba (dispositivo "DataShow").
+  // Ativa o player oficial do Spotify nesta aba (dispositivo "CultoNaTela").
   // Precisa do clique do operador (autoplay/activateElement) e de Premium.
   const activateDatashowPlayer = async () => {
     if (datashowPlayer.status === "loading" || datashowPlayer.status === "ready") return;
@@ -1113,7 +1113,7 @@ function OperatorView() {
     try {
       const sdk = await loadSpotifySdk();
       const player = new sdk.Player({
-        name: "DataShow",
+        name: "CultoNaTela",
         volume: 0.8,
         getOAuthToken: (callback) => {
           api.spotifyPlayerToken()
@@ -1142,7 +1142,7 @@ function OperatorView() {
         spotifyDeviceManualRef.current = false;
         setSpotifyDeviceId(deviceId);
         setNotice(
-          "Player DataShow ativo neste navegador e já selecionado: "
+          "Player CultoNaTela ativo neste navegador e já selecionado: "
           + "pesquise um louvor e toque em Tocar.",
         );
       });
@@ -1156,8 +1156,8 @@ function OperatorView() {
           return current;
         });
         fail(
-          "O player DataShow ficou indisponível neste navegador. "
-          + "Toque em “Ativar player DataShow” para tentar de novo ou "
+          "O player CultoNaTela ficou indisponível neste navegador. "
+          + "Toque em “Ativar player CultoNaTela” para tentar de novo ou "
           + "escolha um dispositivo externo.",
         );
         void refreshSpotifyPlayer();
@@ -1207,7 +1207,7 @@ function OperatorView() {
       const connected = await player.connect();
       if (!connected) {
         fail(
-          "Não foi possível conectar o player DataShow. Confira se a conta "
+          "Não foi possível conectar o player CultoNaTela. Confira se a conta "
           + "é Premium, use Chrome ou Edge e tente de novo.",
         );
       }
@@ -1641,7 +1641,7 @@ function OperatorView() {
     }
     if (!datashowReady && !spotifyDeviceId) {
       setNotice(
-        `“${song.title}” selecionado na playlist. Ative o player DataShow `
+        `“${song.title}” selecionado na playlist. Ative o player CultoNaTela `
         + "ou escolha um dispositivo para tocar.",
       );
       return;
@@ -2335,7 +2335,7 @@ function OperatorView() {
         <div className="brand">
           <div>
             <p className="eyebrow dark">Console do operador</p>
-            <h1>Plataforma Multimídia para Igreja</h1>
+            <h1>CultoNaTela</h1>
           </div>
           <span className={online ? "status online" : "status offline"}>
             {online === null ? "Verificando…" : online ? "Backend conectado" : "Backend offline"}
@@ -2502,7 +2502,7 @@ function OperatorView() {
             <div className="transport" aria-label="Comandos da playlist de louvores">
               <strong>
                 {playback
-                  ? `Spotify${playback.onDatashow ? " · DataShow" : ""} · ${playback.track.title}`
+                  ? `Spotify${playback.onDatashow ? " · CultoNaTela" : ""} · ${playback.track.title}`
                     + `${playback.track.artists ? ` — ${playback.track.artists}` : ""}`
                   : selectedSong
                     ? `${selectedSong.title}${selectedSong.artist ? ` — ${selectedSong.artist}` : ""}`
@@ -2772,7 +2772,7 @@ function OperatorView() {
                         </div>
                       ) : datashowReady ? (
                         <p className="hint" role="status">
-                          Player DataShow ativo neste navegador, já
+                          Player CultoNaTela ativo neste navegador, já
                           selecionado abaixo.
                         </p>
                       ) : (
@@ -2782,8 +2782,8 @@ function OperatorView() {
                           {datashowPlayer.status === "loading"
                             ? "Ativando player…"
                             : datashowPlayer.status === "error"
-                              ? "Tentar ativar player DataShow de novo"
-                              : "Ativar player DataShow"}
+                              ? "Tentar ativar player CultoNaTela de novo"
+                              : "Ativar player CultoNaTela"}
                         </button>
                       )}
                       {datashowPlayer.status === "error" && datashowPlayer.error && (
@@ -2879,7 +2879,7 @@ function OperatorView() {
                         vez para autorizar o player.
                       </strong>
                       <span>
-                        A conexão atual é anterior ao player DataShow e não
+                        A conexão atual é anterior ao player CultoNaTela e não
                         tem a permissão de streaming. Reconectar não apaga
                         biblioteca, slides nem a fila — é só aprovar de novo
                         na tela do Spotify, com o mesmo Client ID.
@@ -2896,8 +2896,8 @@ function OperatorView() {
                       role="status">
                       <strong>
                         {datashowReady
-                          ? "Player DataShow ativo neste navegador."
-                          : "Tocar neste navegador (dispositivo DataShow)"}
+                          ? "Player CultoNaTela ativo neste navegador."
+                          : "Tocar neste navegador (dispositivo CultoNaTela)"}
                       </strong>
                       <span>
                         {datashowReady
@@ -2921,7 +2921,7 @@ function OperatorView() {
                               ? "Ativando player…"
                               : datashowPlayer.status === "error"
                                 ? "Tentar ativar de novo"
-                                : "Ativar player DataShow"}
+                                : "Ativar player CultoNaTela"}
                           </button>
                         </div>
                       )}
@@ -2971,7 +2971,7 @@ function OperatorView() {
                         </li>
                       </ol>
                       <span>
-                        Ou ative o <strong>player DataShow</strong> acima para
+                        Ou ative o <strong>player CultoNaTela</strong> acima para
                         tocar direto neste navegador. Alternativa: abra{" "}
                         <a href="https://open.spotify.com" target="_blank" rel="noreferrer">
                           open.spotify.com
@@ -4346,7 +4346,7 @@ function OperatorView() {
                   </strong>
                   <span>
                     A conexão atual não tem a permissão de streaming do
-                    player DataShow. Reconectar usa o mesmo Client ID e não
+                    player CultoNaTela. Reconectar usa o mesmo Client ID e não
                     apaga biblioteca, slides nem a fila.
                   </span>
                   <div className="row wrap">
@@ -4359,8 +4359,8 @@ function OperatorView() {
               )}
               {spotify?.connected && !spotifyNeedsReconnect && (
                 <p className="hint">
-                  Player DataShow autorizado: na aba Louvor, toque em
-                  “Ativar player DataShow” para tocar neste navegador
+                  Player CultoNaTela autorizado: na aba Louvor, toque em
+                  “Ativar player CultoNaTela” para tocar neste navegador
                   (exige Premium e Chrome ou Edge).
                 </p>
               )}
@@ -4446,7 +4446,7 @@ function OperatorView() {
             </div>
 
             <div className="card form">
-              <h3>Atualizações da plataforma</h3>
+              <h3>Atualizações do CultoNaTela</h3>
               <p className="hint">
                 Versão instalada: <strong>v{updateInfo?.current_version ?? "…"}</strong>.
                 A plataforma verifica sozinha, ao abrir e a cada 6 horas, se
@@ -4565,7 +4565,7 @@ function OperatorView() {
                 biblioteca, playlists e reprodução; a projeção sincronizada
                 continua usando letras que a igreja tem direito de usar, da
                 biblioteca local e dos arquivos LRC. Nenhum áudio do Spotify é
-                baixado, capturado ou analisado. O player DataShow é o
+                baixado, capturado ou analisado. O player CultoNaTela é o
                 player oficial do Spotify no navegador e exige Premium.
               </p>
             </div>
@@ -4580,7 +4580,7 @@ function OperatorView() {
 export default function App() {
   const isProjection = window.location.pathname.startsWith("/projecao");
   useEffect(() => {
-    document.title = isProjection ? "DataShow" : "DataShow · Operador";
+    document.title = isProjection ? "CultoNaTela" : "CultoNaTela · Operador";
   }, [isProjection]);
   return isProjection ? <ProjectionView /> : <OperatorView />;
 }

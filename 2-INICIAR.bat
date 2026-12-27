@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
-title DataShow - Iniciar
+title CultoNaTela - Iniciar
 set "URL_OPERADOR=http://127.0.0.1:8080"
 
 echo Iniciando a Plataforma Multimidia para Igreja...
@@ -20,7 +20,7 @@ call :aguardar_http 120
 if errorlevel 1 goto :http_nao_respondeu
 
 echo Plataforma no ar: %URL_OPERADOR%
-echo Use Chrome ou Edge, principalmente para o player DataShow do Spotify.
+echo Use Chrome ou Edge, principalmente para o player CultoNaTela do Spotify.
 start "" "%URL_OPERADOR%"
 timeout /t 3 /nobreak >nul
 exit /b 0
@@ -59,7 +59,7 @@ goto :aguardar_http_loop
 
 :sem_compose
 echo ERRO: docker-compose.yml nao encontrado nesta pasta.
-echo Rode este arquivo de dentro da pasta plataforma-multimidia-igreja.
+echo Rode este arquivo de dentro da pasta culto-na-tela.
 pause
 exit /b 1
 

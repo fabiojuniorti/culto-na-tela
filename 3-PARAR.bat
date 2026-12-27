@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
-title DataShow - Parar
+title CultoNaTela - Parar
 
 echo Parando a Plataforma Multimidia para Igreja...
 echo Os dados da pasta data serao preservados.
@@ -19,13 +19,13 @@ if errorlevel 1 goto :erro
 echo.
 echo Plataforma parada. Playlist, slides, Biblias baixadas e
 echo configuracoes continuam guardados na pasta data.
-echo Para ligar de novo, use o atalho Iniciar DataShow.
+echo Para ligar de novo, use o atalho Iniciar CultoNaTela.
 pause
 exit /b 0
 
 :sem_compose
 echo ERRO: docker-compose.yml nao encontrado nesta pasta.
-echo Rode este arquivo de dentro da pasta plataforma-multimidia-igreja.
+echo Rode este arquivo de dentro da pasta culto-na-tela.
 pause
 exit /b 1
 

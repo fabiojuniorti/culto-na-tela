@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Monta os artefatos de uma release em dist-release/:
 
-- plataforma-multimidia-igreja-mac.zip     (kit de instalação Mac/Linux)
-- plataforma-multimidia-igreja-windows.zip (kit Windows, com .bat e guia)
-- plataforma-atualizacao-vX.Y.Z.zip        (pacote do botão Atualizar:
-  backend + frontend pré-compilado + manifesto)
+- culto-na-tela-mac.zip     (kit de instalação Mac/Linux)
+- culto-na-tela-windows.zip (kit Windows, com .bat e guia)
+- culto-na-tela-atualizacao-vX.Y.Z.zip    (pacote do botão Atualizar:
+  backend + frontend pré-compilado + manifesto; cópia idêntica como
+  plataforma-atualizacao-vX.Y.Z.zip para a v0.11.0 instalada, cujo
+  atualizador só reconhece o nome antigo)
 - SHA256SUMS.txt                           (somas de todos os ZIPs)
 
 Uso: python3 scripts/build-release.py [--requires-rebuild]
@@ -67,7 +69,7 @@ def write_kit(name: str, include_windows: bool) -> Path:
         for rel in source_files():
             if not include_windows and rel.name in WINDOWS_ONLY and len(rel.parts) == 1:
                 continue
-            archive.write(ROOT / rel, f"plataforma-multimidia-igreja/{rel.as_posix()}")
+            archive.write(ROOT / rel, f"culto-na-tela/{rel.as_posix()}")
     return target
 
 
@@ -75,11 +77,11 @@ def write_update_package(ver: str, requires_rebuild: bool) -> Path:
     dist = ROOT / "frontend" / "dist"
     if not (dist / "index.html").exists():
         sys.exit("frontend/dist não encontrado: rode npm run build antes")
-    target = OUT / f"plataforma-atualizacao-v{ver}.zip"
+    target = OUT / f"culto-na-tela-atualizacao-v{ver}.zip"
     manifest = {
         "version": ver,
         "requires_rebuild": requires_rebuild,
-        "format": "plataforma-multimidia-igreja-update",
+        "format": "culto-na-tela-update",
     }
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
         archive.writestr("manifest.json", json.dumps(manifest, indent=2))
@@ -101,10 +103,15 @@ def main() -> None:
     ver = version()
     OUT.mkdir(exist_ok=True)
     artifacts = [
-        write_kit("plataforma-multimidia-igreja-mac.zip", include_windows=False),
-        write_kit("plataforma-multimidia-igreja-windows.zip", include_windows=True),
+        write_kit("culto-na-tela-mac.zip", include_windows=False),
+        write_kit("culto-na-tela-windows.zip", include_windows=True),
         write_update_package(ver, args.requires_rebuild),
     ]
+    # Compatibilidade: instalações v0.11.0 procuram o pacote pelo nome
+    # antigo; publica o mesmo conteúdo com os dois nomes.
+    legacy = OUT / f"plataforma-atualizacao-v{ver}.zip"
+    legacy.write_bytes(artifacts[-1].read_bytes())
+    artifacts.append(legacy)
     lines = []
     for artifact in artifacts:
         digest = hashlib.sha256(artifact.read_bytes()).hexdigest()

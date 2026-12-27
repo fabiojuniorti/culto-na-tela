@@ -66,7 +66,7 @@ export interface ProjectionState {
 }
 export const defaultProjection: ProjectionState = {
   mode: "slide", eyebrow: "Culto", title: "Bem-vindos",
-  subtitle: "Plataforma Multimídia para Igreja", body: "", footer: "",
+  subtitle: "CultoNaTela", body: "", footer: "",
   current_line: "", next_line: "", reference: "", attribution: "",
   background: "estrelas", veil: 45, logo_url: "", align: "center",
   font_scale: 1, blackout: false, bg_speed: 0.8, bg_intensity: 1,
@@ -117,7 +117,7 @@ export interface BiblePassage {
 
 export interface SpotifyStatus {
   connected: boolean; configured: boolean; client_id: string;
-  // Player no navegador (DataShow) autorizado (escopo streaming concedido).
+  // Player no navegador (CultoNaTela) autorizado (escopo streaming concedido).
   streaming_ready?: boolean;
   redirect_uri: string; scopes: string[]; granted_scopes: string[];
   account: { id: string; display_name: string; product: string } | null;

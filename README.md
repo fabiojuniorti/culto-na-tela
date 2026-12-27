@@ -1,36 +1,41 @@
-# Plataforma Multimídia para Igreja
+# CultoNaTela
 
-Aplicação local-first, gratuita e de código aberto para o operador de
-multimídia preparar e projetar louvores, leituras bíblicas e slides no
-datashow ou em uma segunda tela.
+**Louvor, Bíblia e slides no datashow da sua igreja — gratuito e de
+código aberto.**
 
-> Estado: **v0.11.0 — com atualização automática pelo GitHub**.
+Aplicação local-first para o operador de multimídia preparar e projetar
+louvores, leituras bíblicas e slides no datashow ou em uma segunda tela.
+(Antes chamada Plataforma Multimídia para Igreja; renomeada na v0.11.1,
+sem perda de dados — instalações existentes atualizam pelo botão ou
+extraindo o kit novo por cima da pasta atual, preservando `data/`.)
+
+> Estado: **v0.11.1 — CultoNaTela, com atualização automática pelo GitHub**.
 > Console do operador escuro e profissional em duas colunas (comandos globais e
 > monitores Ao vivo/Prévia compactos à esquerda, cerca de um terço da tela;
 > abas à direita com mais largura, cada comando na sua aba),
 > fila do culto, slides individuais com salvamento automático, louvor
 > sincronizado, Bíblia livre para download, fundos estáticos/animados, tela de
-> projeção separada e integração com o Spotify (conectar em Configurações; pesquisar, tocar — inclusive neste navegador, no dispositivo DataShow — e importar na aba Louvor).
+> projeção separada e integração com o Spotify (conectar em Configurações; pesquisar, tocar — inclusive neste navegador, no dispositivo CultoNaTela — e importar na aba Louvor).
 
 
 ## Instalar a partir do GitHub
 
-Releases oficiais: <https://github.com/fabiojuniorti/plataforma-multimidia-igreja/releases>
+Releases oficiais: <https://github.com/fabiojuniorti/culto-na-tela/releases>
 
-- **Mac/Linux:** baixe `plataforma-multimidia-igreja-mac.zip`, descompacte e
+- **Mac/Linux:** baixe `culto-na-tela-mac.zip`, descompacte e
   rode `docker compose up --build` na pasta (detalhes abaixo).
-- **Windows:** baixe `plataforma-multimidia-igreja-windows.zip`, extraia em
-  `C:\plataforma-multimidia-igreja` e rode `1-INSTALAR.bat` (passo a passo
+- **Windows:** baixe `culto-na-tela-windows.zip`, extraia em
+  `C:\culto-na-tela` e rode `1-INSTALAR.bat` (passo a passo
   no `GUIA-WINDOWS.txt`).
-- **Código-fonte:** `git clone https://github.com/fabiojuniorti/plataforma-multimidia-igreja.git`
+- **Código-fonte:** `git clone https://github.com/fabiojuniorti/culto-na-tela.git`
   e o mesmo `docker compose up --build`.
 
-## Atualização automática (v0.11.0)
+## Atualização automática
 
 A plataforma verifica sozinha — ao abrir o operador e a cada 6 horas — se há
 versão nova nas Releases do GitHub e avisa discretamente. **Nunca instala sem
 o clique do operador** (para não interromper um culto): em
-**Configurações → Atualizações da plataforma** ficam a versão instalada, a
+**Configurações → Atualizações do CultoNaTela** ficam a versão instalada, a
 última verificação, as notas da versão nova e o botão **Atualizar agora**.
 
 Ao atualizar, ela baixa o pacote da release oficial, confere o SHA-256
@@ -46,7 +51,7 @@ atualizando por cima e preservando a pasta `data/`.
 Pré-requisitos: Docker Desktop aberto e, para simular o datashow, um segundo
 monitor conectado.
 
-1. Descompacte o ZIP em uma pasta, por exemplo `~/plataforma-multimidia-igreja`.
+1. Descompacte o ZIP em uma pasta, por exemplo `~/culto-na-tela`.
 2. Abra o Terminal nessa pasta e suba o contêiner com um comando:
 
    ```bash
@@ -78,7 +83,7 @@ Bíblia Livre.
    texto, feche o editor sem procurar botão de salvar e reabra com **Editar**:
    o conteúdo continua lá (salvamento automático com indicador de estado).
 3. **Louvor sincronizado:** aba **Louvor** → seção **Spotify**: toque em
-   **Ativar player DataShow** para tocar neste navegador, pesquise uma
+   **Ativar player CultoNaTela** para tocar neste navegador, pesquise uma
    música, use **Tocar**, **Usar no louvor** e **Buscar letra agora**; depois
    **Projetar louvor** e **Testar sincronia** na barra do topo da aba — as
    linhas avançam na prévia e no datashow. O louvor entra no fim da
@@ -133,11 +138,11 @@ docker compose up -d --build # subir de novo / atualizar após trocar os arquivo
 ## Instalar no Windows
 
 O kit Windows traz instalador e atalhos para o operador não precisar de
-terminal: extraia o ZIP em `C:\plataforma-multimidia-igreja`, rode
+terminal: extraia o ZIP em `C:\culto-na-tela`, rode
 `1-INSTALAR.bat` (ele confere requisitos, orienta instalar o Docker
 Desktop com WSL 2 se faltar, sobe a plataforma e cria os atalhos
-**Iniciar DataShow**, **Parar DataShow**, **DataShow Operador** e
-**DataShow Datashow** na Área de Trabalho). No dia a dia é só
+**Iniciar CultoNaTela**, **Parar CultoNaTela**, **CultoNaTela Operador** e
+**CultoNaTela Datashow** na Área de Trabalho). No dia a dia é só
 `2-INICIAR.bat`/`3-PARAR.bat` pelos atalhos, `ABRIR-DATASHOW.bat` para a
 segunda tela (Win+P → Estender, F11) e `4-ATUALIZAR.bat` para atualizar
 preservando a pasta `data/`. Requisitos, migração da `data/` de outro
@@ -298,7 +303,7 @@ Client ID e tokens ficam só no banco local (`data/`); nenhum token é mostrado
 na interface (a exceção do player no navegador está em “Segurança e rede”).
 **Desconectar** apaga os tokens deste computador. Comandos de player exigem
 conta Premium e um dispositivo ativo — que pode ser o próprio navegador, com
-o player DataShow abaixo.
+o player CultoNaTela abaixo.
 
 ### Tocar louvor pelo Spotify
 
@@ -342,7 +347,7 @@ A aba Louvor separa **operação** de **preparação**, sem mudar dados nem
 comportamentos: **▶ Player** (padrão ao abrir) concentra o transporte
 completo, o seletor da playlist salva ativa, a sequência numerada com
 status da letra (dois cliques ou **Tocar**) e o dispositivo/player
-DataShow compacto — tela limpa para o culto. **Playlists** concentra a
+CultoNaTela compacto — tela limpa para o culto. **Playlists** concentra a
 preparação: criar/renomear/duplicar/excluir playlists, sequência editável
 (arrastar/↑↓, remover, pesquisa), adicionar da biblioteca, card Spotify
 completo (pesquisar, playlists/curtidas, **Usar no louvor**), letra
@@ -401,7 +406,7 @@ na mesma ordem). No card **Playlist de louvores**, ao lado do Spotify:
   tempo/texto nos campos não dispara play. Sem faixa do Spotify, o
   **Testar sincronia** é posicionado naquele tempo.
 - **Tocar em sequência** (ligado por padrão, na barra de transporte):
-  quando uma faixa da playlist termina — no player DataShow ou em
+  quando uma faixa da playlist termina — no player CultoNaTela ou em
   dispositivo externo — o próximo louvor da sequência toca sozinho e, se
   havia louvor projetado, entra projetado com a letra acompanhando. Pausar
   manualmente ou arrastar o progresso até o fim **não** avança sozinho.
@@ -414,7 +419,7 @@ na mesma ordem). No card **Playlist de louvores**, ao lado do Spotify:
   tudo (ordem, tocar, projetar, letra). Itens de louvor antigos na fila do
   Culto continuam exibidos e projetáveis, sem quebrar dados.
 
-### Tocar neste navegador (dispositivo DataShow)
+### Tocar neste navegador (dispositivo CultoNaTela)
 
 Sem depender do aplicativo do Spotify aberto no Mac, a plataforma cria um
 dispositivo próprio na aba do operador, com o **player oficial do Spotify
@@ -429,7 +434,7 @@ para navegador** (Web Playback SDK):
    do Spotify, com o mesmo Client ID. Nada é apagado: biblioteca, slides e
    fila continuam.
 3. Na aba **Louvor**, seção **Spotify**, clique em **Ativar player
-   DataShow**. O dispositivo **“DataShow (neste navegador)”** entra no
+   CultoNaTela**. O dispositivo **“CultoNaTela (neste navegador)”** entra no
    seletor já selecionado.
 4. Pesquise o louvor e clique em **Tocar**: o som sai neste navegador, e a
    barra de transporte mostra faixa, pausar/retomar, Anterior/Próxima da
@@ -451,7 +456,7 @@ Requisitos e limites honestos:
 ### Letra acompanhando a música (karaokê)
 
 Com um louvor de letra sincronizada **projetado** e a **mesma faixa**
-tocando no Spotify (no player DataShow ou em dispositivo externo), a linha
+tocando no Spotify (no player CultoNaTela ou em dispositivo externo), a linha
 na Prévia, no Ao vivo e na tela `/projecao` **avança sozinha** conforme a
 posição da música e os tempos da letra (LRC), respeitando o ajuste de
 sincronia salvo. Pausar congela a linha; arrastar o progresso reposiciona
@@ -473,7 +478,7 @@ mostra o rodapé de novo.
   faixa importada; sem importação, por título + artista).
 - **Adiantamento global da letra** (v0.7.3): em **Configurações → Letra
   do louvor**, o campo **“Adiantamento da letra (segundos)”** vale para
-  **todos os louvores** — acompanhamento automático (player DataShow e
+  **todos os louvores** — acompanhamento automático (player CultoNaTela e
   dispositivo externo), Prévia/Ao vivo/datashow, “Testar sincronia” e
   troca por Próxima/dois cliques/sequencial. **Positivo adianta** (a
   linha entra antes da voz, para a igreja ler a tempo), **negativo
@@ -526,7 +531,7 @@ interruptor **Acompanhar música** está ligado e o indicador não está em
 
 ### O Mac não aparece como dispositivo
 
-Fora o player DataShow, a API do Spotify só lista dispositivos Connect
+Fora o player CultoNaTela, a API do Spotify só lista dispositivos Connect
 disponíveis ou ativos recentemente. Caixas de som
 como a Alexa ficam sempre online e por isso aparecem sozinhas; já o
 aplicativo do Spotify no Mac só aparece quando está **aberto e ativo**. Se o
@@ -537,10 +542,10 @@ seletor mostrar só caixas de som, a seção exibe um aviso com os passos:
 3. Volte à aba Louvor: a lista atualiza sozinha em poucos segundos, ou
    clique em **Procurar dispositivos**.
 
-Alternativa: ativar o **player DataShow** acima, ou abrir
+Alternativa: ativar o **player CultoNaTela** acima, ou abrir
 <https://open.spotify.com> no navegador e tocar algo para registrar o “Web
 Player” como dispositivo. Tocar numa caixa de som continua permitido —
-basta selecioná-la; o aviso some quando o player DataShow está ativo ou um
+basta selecioná-la; o aviso some quando o player CultoNaTela está ativo ou um
 computador/celular aparece na lista.
 
 ### Letras e licenças

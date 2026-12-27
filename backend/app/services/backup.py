@@ -23,7 +23,9 @@ from typing import Any
 
 from app.core.config import get_settings
 
-BACKUP_FORMAT = "plataforma-multimidia-igreja-backup"
+BACKUP_FORMAT = "culto-na-tela-backup"
+# Backups gerados antes do rename (v0.11.0) continuam restauráveis.
+LEGACY_BACKUP_FORMAT = "plataforma-multimidia-igreja-backup"
 DB_ENTRY = "plataforma.db"
 MANIFEST_ENTRY = "manifest.json"
 MAX_ENTRIES = 10_000
@@ -138,8 +140,9 @@ def inspect_backup(content: bytes) -> dict[str, Any]:
             manifest = json.loads(archive.read(MANIFEST_ENTRY).decode("utf-8"))
         except (KeyError, UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise BackupError("Manifesto do backup ilegível; restauração recusada.") from exc
-        if not isinstance(manifest, dict) or manifest.get("format") != BACKUP_FORMAT:
-            raise BackupError("Este arquivo não é um backup da plataforma.")
+        formats = (BACKUP_FORMAT, LEGACY_BACKUP_FORMAT)
+        if not isinstance(manifest, dict) or manifest.get("format") not in formats:
+            raise BackupError("Este arquivo não é um backup do CultoNaTela.")
         db_bytes = archive.read(DB_ENTRY)
     with tempfile.TemporaryDirectory(prefix="pmi-inspect-") as tmp:
         candidate = Path(tmp) / DB_ENTRY

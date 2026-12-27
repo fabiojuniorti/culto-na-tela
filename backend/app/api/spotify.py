@@ -88,7 +88,7 @@ def status_out(connection: SpotifyConnection) -> dict[str, Any]:
     expires_at = _aware(connection.expires_at)
     return {
         "connected": connected,
-        # Player no navegador (DataShow) só com o escopo streaming; conexão
+        # Player no navegador (CultoNaTela) só com o escopo streaming; conexão
         # antiga sem ele pede uma reconexão única na interface.
         "streaming_ready": connected and spotify.STREAMING_SCOPE in granted_scopes,
         "configured": bool(connection.client_id),
@@ -265,7 +265,7 @@ async def player_token(db: Db) -> JSONResponse:
             status_code=400,
             detail=(
                 "Spotify não conectado. Conecte na aba Configurações para "
-                "ativar o player DataShow neste navegador."
+                "ativar o player CultoNaTela neste navegador."
             ),
         )
     granted_scopes = connection.scope.split() if connection.scope else []

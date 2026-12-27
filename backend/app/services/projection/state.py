@@ -7,7 +7,7 @@ DEFAULT_STATE: dict[str, Any] = {
     "mode": "slide",
     "eyebrow": "Culto",
     "title": "Bem-vindos",
-    "subtitle": "Plataforma Multimídia para Igreja",
+    "subtitle": "CultoNaTela",
     "body": "",
     "footer": "",
     "current_line": "",

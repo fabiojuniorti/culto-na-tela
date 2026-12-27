@@ -32,7 +32,7 @@ API_BASE_URL = "https://api.spotify.com/v1"
 
 # Escopos mínimos para biblioteca, playlists e reprodução. Os três últimos
 # são os exigidos pelo Web Playback SDK (player no navegador, dispositivo
-# "DataShow"): streaming + leitura de e-mail/perfil da conta.
+# "CultoNaTela"): streaming + leitura de e-mail/perfil da conta.
 SPOTIFY_SCOPES = (
     "user-library-read",
     "playlist-read-private",

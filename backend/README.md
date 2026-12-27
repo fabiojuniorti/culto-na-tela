@@ -1,6 +1,6 @@
 # Backend
 
-API em Python/FastAPI da Plataforma Multimídia para Igreja.
+API em Python/FastAPI do CultoNaTela.
 
 ```bash
 python -m venv .venv

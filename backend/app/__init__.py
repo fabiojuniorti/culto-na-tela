@@ -1,1 +1,1 @@
-"""Plataforma Multimídia para Igreja — backend."""
+"""CultoNaTela — backend."""
