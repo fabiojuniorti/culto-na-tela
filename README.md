@@ -41,7 +41,7 @@ restaurada automaticamente, sem perder nada. Versões que mudam a
 infraestrutura são marcadas e pedem o kit novo da página de releases,
 atualizando por cima e preservando a pasta `data/`.
 
-## Simular a igreja no Mac (Docker)
+## Instalar no Mac (Docker)
 
 Pré-requisitos: Docker Desktop aberto e, para simular o datashow, um segundo
 monitor conectado.
@@ -130,7 +130,7 @@ docker compose up -d --build # subir de novo / atualizar após trocar os arquivo
 - **Datashow não atualiza:** recarregue a janela `/projecao`; o estado ao
   vivo é recuperado do banco local.
 
-## Instalar no Windows (notebook da igreja)
+## Instalar no Windows
 
 O kit Windows traz instalador e atalhos para o operador não precisar de
 terminal: extraia o ZIP em `C:\plataforma-multimidia-igreja`, rode
